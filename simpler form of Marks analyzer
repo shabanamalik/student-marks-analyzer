@@ -1,0 +1,57 @@
+# 2D array of 5 students and 4 subjects
+import numpy as np
+students=['Abdul Ghani','Ghulam Mustafa','Ali','Sara','Fatima']      # List of students (added 'Fatima' to match 5 students)
+subjects=['English','Maths','Science','urdu']
+Marks=np.array([[67,77,45,33],      # student 1 
+                [90,89,78,77],      # student 2
+                [45,77,65,66],      # student 3
+                [54,67,87,60],      # student 4
+                [66,89,78,45]])     # student 5
+# Taking average of students
+student_avg=np.mean(Marks,axis=1)       # axis 1 means Horizontal(row wise)
+print("-" *40)
+print('Students are :',students)
+
+print("-" *40)
+
+print("Four subjects are :",subjects)
+
+print("-" *40)
+
+print("Students wise average is ")
+for i in range(len(students)):        # loop to iterate over students
+    print(f'{students[i]} : {student_avg[i]:.1f}')    # to print student's average
+
+print("-" *40)
+
+# Taking average of subjects
+sub_avg=np.mean(Marks,axis=0)       # axis 0 means vertically (column wise)
+print("Subject wise average is ")
+
+
+for i in range(len(subjects)):      # loop for subject name and average
+    print(f'{subjects[i]} : {sub_avg[i]:.1f}')
+
+print("-" *40)
+
+# Finding top scorer
+Top=np.argmax(student_avg)      # argmax to find index of topper
+print("Top scorer is ")
+# The f-string formatting in the original code for Top scorer was incorrect for a list item.
+# It was trying to use a float (student_avg[Top]:.1f) as a width specifier, which causes issues.
+# Corrected to simply print the name and then the score.
+print(f'{students[Top]} : {student_avg[Top]:.1f}')  # student name and student average
+
+print("-" *40)
+
+# criteria for pass of fail
+print("All students are pass")
+print(np.where(student_avg>=50,'Pass','Fail'))      # if % is equal or above 50 then pass
+
+print("-" *40)
+
+Ranks=np.argsort(student_avg)[::-1]     # argsort is to sorting the index sequence wise according to rank
+print("Ranks     Names    percentage")
+print("-" *40)
+for position,idx in enumerate(Ranks,1):
+    print(f'Ranks {position} : {students[idx]} : {student_avg[idx]:.1f}')
